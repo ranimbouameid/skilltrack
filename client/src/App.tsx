@@ -1,3 +1,4 @@
+import Inscription from "./Inscription";
 import { useEffect, useState } from "react";
 import type { Formation } from "./types";
 import FormulaireFormation from "./FormulaireFormation";
@@ -75,6 +76,14 @@ export default function App() {
               <small>
                 {f.inscrits === f.places ? "Complet" : `${f.places - f.inscrits} places restantes`}
               </small>
+              <Inscription
+  formationId={f.id}
+  onInscrit={() =>
+    setFormations((liste) =>
+      liste.map((x) => (x.id === f.id ? { ...x, inscrits: x.inscrits + 1 } : x))
+    )
+  }
+/>
             </article>
           ))}
         </div>
